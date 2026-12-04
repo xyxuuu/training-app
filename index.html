@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <title>訓練紀錄本</title>
-<meta name="theme-color" content="#EFFBFA" />
+<meta name="theme-color" content="#FBF5EE" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 <meta name="apple-mobile-web-app-title" content="訓練紀錄本" />
@@ -17,8 +17,8 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: #EFFBFA;
-    color: #233330;
+    background: #FBF5EE;
+    color: #1F3B3F;
     font-family: 'GenSenRoundedTW', -apple-system, BlinkMacSystemFont, sans-serif;
     padding-bottom: 92px;
     -webkit-tap-highlight-color: transparent;
@@ -32,8 +32,8 @@
 
   /* ---- header ---- */
   .header {
-    background: #EFFBFA;
-    border-bottom: 1px solid #DCEEEC;
+    background: #FBF5EE;
+    border-bottom: 1px solid #EADBCB;
     padding: 22px 16px 16px;
     position: sticky;
     top: 0;
@@ -41,14 +41,14 @@
     text-align: left;
   }
   .header-row { display: flex; align-items: center; gap: 8px; }
-  .header-row .icon { color: #159C93; }
+  .header-row .icon { color: #1D6A73; }
   .header h1 { font-size: 25px; font-weight: 800; margin: 0; letter-spacing: -0.02em; text-align: left; }
-  .header p { color: #6E8C89; font-size: 14px; margin: 4px 0 0; text-align: left; }
+  .header p { color: #5F7C80; font-size: 14px; margin: 4px 0 0; text-align: left; }
 
   /* ---- toast ---- */
   .toast {
     position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-    z-index: 50; background: #159C93; color: #E3F8F6; font-size: 14px;
+    z-index: 50; background: #DC6E1F; color: #FFF4E8; font-size: 14px;
     padding: 9px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(43,34,48,0.18);
     display: none;
   }
@@ -57,26 +57,26 @@
   /* ---- layout ---- */
   .content { padding: 16px; text-align: left; }
   .card {
-    background: #fff; border: 1px solid #DCEEEC; border-radius: 16px;
+    background: #fff; border: 1px solid #EADBCB; border-radius: 16px;
     padding: 16px; box-shadow: 0 1px 3px rgba(43,34,48,0.05); text-align: left;
   }
   .card + .card, .block + .block { margin-top: 16px; }
   .card-title {
-    font-size: 13px; font-weight: 600; color: #6E8C89; text-transform: uppercase;
+    font-size: 13px; font-weight: 600; color: #5F7C80; text-transform: uppercase;
     letter-spacing: 0.04em; margin: 0 0 12px;
   }
 
   .field { margin-bottom: 14px; text-align: left; }
   .field:last-child { margin-bottom: 0; }
   .field-label {
-    font-size: 14px; color: #6E8C89; margin-bottom: 7px; display: flex;
+    font-size: 14px; color: #5F7C80; margin-bottom: 7px; display: flex;
     align-items: center; gap: 5px; text-align: left;
   }
-  .field-hint { color: #9BB5B2; font-weight: 400; }
+  .field-hint { color: #9AAFB1; font-weight: 400; }
 
   input[type=text], input[type=date], input[type=number], textarea, select {
-    width: 100%; border: 1px solid #D3EBE8; border-radius: 10px; padding: 11px 14px;
-    font-size: 16px; color: #233330; background: #fff; font-family: inherit;
+    width: 100%; border: 1px solid #E2CFBD; border-radius: 10px; padding: 11px 14px;
+    font-size: 16px; color: #1F3B3F; background: #fff; font-family: inherit;
     text-align: left;
   }
   select {
@@ -87,111 +87,116 @@
   }
   textarea { resize: vertical; }
   input:focus, textarea:focus, select:focus {
-    outline: none; border-color: #159C93; box-shadow: 0 0 0 3px rgba(21,156,147,0.15);
+    outline: none; border-color: #DC6E1F; box-shadow: 0 0 0 3px rgba(220,110,31,0.2);
   }
-  input::placeholder, textarea::placeholder { color: #9BB5B2; }
+  input::placeholder, textarea::placeholder { color: #9AAFB1; }
 
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    border: 1px solid #D3EBE8; background: #fff; color: #56706D; padding: 9px 16px;
+    border: 1px solid #E2CFBD; background: #fff; color: #4A6669; padding: 9px 16px;
     border-radius: 999px; font-size: 16px; cursor: pointer; font-family: inherit;
   }
-  .chip.selected { background: #159C93; color: #fff; border-color: #159C93; }
+  .chip.selected { background: #DC6E1F; color: #fff; border-color: #DC6E1F; }
   .chip-sm {
-    border: none; background: #D9F2EF; color: #0E7A72; padding: 6px 13px;
+    border: none; background: #DCEEF0; color: #1D6A73; padding: 6px 13px;
     border-radius: 999px; font-size: 14px; cursor: pointer; font-family: inherit;
   }
 
   .review-box { margin-top: 8px; }
   .review-label { font-size: 12px; color: #8A9490; font-weight: 600; margin-bottom: 4px; }
   .review-box textarea {
-    border: 1px solid #E1E8E6; background: #FAFCFB; border-radius: 8px; padding: 8px 10px;
+    border: 1px solid #E8DCCF; background: #FFFBF7; border-radius: 8px; padding: 8px 10px;
     font-size: 14px; min-height: 40px;
   }
-  .review-box textarea:focus { border-color: #159C93; box-shadow: 0 0 0 3px rgba(21,156,147,0.15); }
+  .review-box textarea:focus { border-color: #DC6E1F; box-shadow: 0 0 0 3px rgba(220,110,31,0.2); }
   .review-box textarea::placeholder { color: #B0BCB8; }
 
   .btn-primary {
-    width: 100%; background: #159C93; color: #fff; border: none; border-radius: 10px;
+    width: 100%; background: #DC6E1F; color: #fff; border: none; border-radius: 10px;
     padding: 13px; font-size: 16px; font-weight: 600; display: flex; align-items: center;
     justify-content: center; gap: 7px; cursor: pointer; font-family: inherit;
   }
   .btn-primary:disabled { opacity: 0.5; }
   .btn-secondary {
-    border: 1px solid #D3EBE8; background: #fff; color: #233330; border-radius: 10px;
+    border: 1px solid #E2CFBD; background: #fff; color: #1F3B3F; border-radius: 10px;
     padding: 11px 16px; font-size: 16px; cursor: pointer; display: flex; align-items: center;
     gap: 6px; font-family: inherit; white-space: nowrap;
   }
-  .btn-text { background: none; border: none; color: #6E8C89; font-size: 16px; cursor: pointer; padding: 8px 4px; font-family: inherit; display:flex; align-items:center; gap:4px; }
+  .btn-text { background: none; border: none; color: #5F7C80; font-size: 16px; cursor: pointer; padding: 8px 4px; font-family: inherit; display:flex; align-items:center; gap:4px; }
   .btn-row { display: flex; gap: 8px; }
   .btn-row .btn-primary { flex: 1; }
 
   /* ---- exercise cards ---- */
-  .exercise-card { border: 1px solid #DCEEEC; background: #fff; border-radius: 12px; padding: 14px; text-align: left; }
+  .exercise-card { border: 1px solid #EADBCB; background: #fff; border-radius: 12px; padding: 14px; text-align: left; }
   .exercise-card + .exercise-card { margin-top: 8px; }
   .exercise-card.dragging { opacity: 0.55; box-shadow: 0 6px 18px rgba(43,34,48,0.18); }
   .drag-handle { cursor: grab; padding: 6px; color: #B5AC9C; touch-action: none; flex-shrink: 0; display: flex; align-items: center; }
   .drag-handle:active { cursor: grabbing; }
   .exercise-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .exercise-name { font-weight: 700; font-size: 18px; color: #233330; }
-  .exercise-meta { font-family: 'GenSenRoundedTW', monospace; font-size: 14px; color: #6E8C89; margin-top: 4px; }
-  .exercise-note { font-size: 14px; color: #6E8C89; margin-top: 6px; line-height: 1.6; }
+  .exercise-name { font-weight: 700; font-size: 18px; color: #1F3B3F; }
+  .exercise-meta { font-family: 'GenSenRoundedTW', monospace; font-size: 14px; color: #5F7C80; margin-top: 4px; }
+  .exercise-note { font-size: 14px; color: #5F7C80; margin-top: 6px; line-height: 1.6; }
   .exercise-actions { display: flex; gap: 2px; flex-shrink: 0; }
-  .icon-btn { background: none; border: none; color: #9BB5B2; padding: 7px; cursor: pointer; display:flex; }
+  .icon-btn { background: none; border: none; color: #9AAFB1; padding: 7px; cursor: pointer; display:flex; }
 
-  .edit-card { border: 2px solid #159C93; background: #E7F7F5; border-radius: 12px; padding: 14px; text-align: left; }
+  .edit-card { border: 2px solid #DC6E1F; background: #FDF0E3; border-radius: 12px; padding: 14px; text-align: left; }
   .edit-card .field { margin-bottom: 10px; }
+
+  .set-lines { margin-top: 6px; }
+  .set-line { display: flex; align-items: flex-start; gap: 6px; padding: 8px 0; border-top: 1px solid #F1E6DA; }
+  .set-line-body { flex: 1; min-width: 0; }
+  .set-line .exercise-meta { margin-top: 0; font-size: 15px; }
 
   /* ---- history ---- */
   .history-item {
-    width: 100%; text-align: left; background: #fff; border: 1px solid #DCEEEC;
-    border-left: 4px solid #159C93; border-radius: 12px; padding: 14px 16px 14px 14px;
+    width: 100%; text-align: left; background: #fff; border: 1px solid #EADBCB;
+    border-left: 4px solid #1D6A73; border-radius: 12px; padding: 14px 16px 14px 14px;
     display: flex; align-items: center; justify-content: space-between;
     box-shadow: 0 1px 3px rgba(43,34,48,0.05); cursor: pointer; font-family: inherit;
   }
   .history-item + .history-item { margin-top: 8px; }
-  .history-name { font-weight: 700; font-size: 18px; color: #233330; }
-  .history-sub { font-size: 14px; color: #6E8C89; margin-top: 2px; }
-  .history-time { font-family: 'GenSenRoundedTW', monospace; font-size: 16px; color: #6E8C89; flex-shrink: 0; padding-left: 10px; }
+  .history-name { font-weight: 700; font-size: 18px; color: #1F3B3F; }
+  .history-sub { font-size: 14px; color: #5F7C80; margin-top: 2px; }
+  .history-time { font-family: 'GenSenRoundedTW', monospace; font-size: 16px; color: #5F7C80; flex-shrink: 0; padding-left: 10px; }
 
-  .session-header { background: #fff; border: 1px solid #DCEEEC; border-left: 4px solid #159C93; border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(43,34,48,0.05); text-align: left; }
+  .session-header { background: #fff; border: 1px solid #EADBCB; border-left: 4px solid #1D6A73; border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(43,34,48,0.05); text-align: left; }
   .session-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .session-name { font-family: 'GenSenRoundedTW', sans-serif; font-weight: 800; font-size: 21px; color: #233330; }
-  .session-date { font-size: 14px; color: #6E8C89; margin-top: 4px; }
-  .session-note { font-size: 14px; color: #56706D; margin-top: 10px; padding-top: 10px; border-top: 1px solid #DCEEEC; line-height: 1.6; }
+  .session-name { font-family: 'GenSenRoundedTW', sans-serif; font-weight: 800; font-size: 21px; color: #1F3B3F; }
+  .session-date { font-size: 14px; color: #5F7C80; margin-top: 4px; }
+  .session-note { font-size: 14px; color: #4A6669; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EADBCB; line-height: 1.6; }
 
-  .tag-purpose { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #D9F2EF; color: #0E7A72; font-weight: 600; flex-shrink: 0; }
+  .tag-purpose { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #DCEEF0; color: #1D6A73; font-weight: 600; flex-shrink: 0; }
 
-  .back-link { display: flex; align-items: center; gap: 4px; font-size: 16px; color: #6E8C89; background: none; border: none; padding: 8px 0 12px; cursor: pointer; font-family: inherit; }
+  .back-link { display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5F7C80; background: none; border: none; padding: 8px 0 12px; cursor: pointer; font-family: inherit; }
 
   /* ---- nav ---- */
-  .nav-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #DCEEEC; z-index: 30; }
+  .nav-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #EADBCB; z-index: 30; }
   .nav-inner { max-width: 640px; margin: 0 auto; display: flex; justify-content: space-around; padding: 6px 0; }
   .nav-btn {
     display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 6px;
-    border-radius: 10px; background: none; border: none; color: #9BB5B2; font-size: 11px;
+    border-radius: 10px; background: none; border: none; color: #9AAFB1; font-size: 11px;
     font-family: inherit; cursor: pointer; flex: 1;
   }
-  .nav-btn.active { color: #159C93; }
+  .nav-btn.active { color: #DC6E1F; }
 
   .alert-error {
     margin: 0 16px 16px; display: flex; gap: 8px; background: #FDF0EF; border: 1px solid #F3C9C4;
     color: #B23A2E; font-size: 14px; border-radius: 12px; padding: 12px; text-align: left;
   }
 
-  .empty-state { color: #9BB5B2; font-size: 16px; text-align: center; padding: 32px 0; }
+  .empty-state { color: #9AAFB1; font-size: 16px; text-align: center; padding: 32px 0; }
 
   .setup-title { font-family: 'GenSenRoundedTW', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 6px; text-align: left; }
-  .setup-desc { font-size: 14px; color: #6E8C89; margin: 0 0 16px; line-height: 1.6; text-align: left; }
+  .setup-desc { font-size: 14px; color: #5F7C80; margin: 0 0 16px; line-height: 1.6; text-align: left; }
 
   .chips-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .name-tag {
-    display: flex; align-items: center; gap: 6px; background: #D9F2EF; color: #0E7A72;
+    display: flex; align-items: center; gap: 6px; background: #DCEEF0; color: #1D6A73;
     font-size: 16px; padding: 7px 14px; border-radius: 999px;
   }
-  .name-tag button { background: none; border: none; color: #4FA39C; cursor: pointer; display: flex; padding: 0; }
+  .name-tag button { background: none; border: none; color: #5C9CA3; cursor: pointer; display: flex; padding: 0; }
 
   .icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
   .spin { animation: spin 1s linear infinite; }
@@ -243,6 +248,8 @@ const ICON_PATHS = {
   alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
   dumbbell: '<rect x="2" y="9" width="4" height="6" rx="1"/><rect x="18" y="9" width="4" height="6" rx="1"/><path d="M6 12h12"/><rect x="8.5" y="10" width="2" height="4" rx="0.5"/><rect x="13.5" y="10" width="2" height="4" rx="0.5"/>',
   trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
 };
 function ic(name, size, spinning) {
@@ -258,6 +265,21 @@ function loadRoster() {
   let raw = [];
   try { raw = JSON.parse(localStorage.getItem('roster') || '[]'); } catch (e) {}
   return raw.map(item => typeof item === 'string' ? { name: item, gender: '', birthday: '' } : item);
+}
+// 沒有封存的學生:新增紀錄、排課、複製課表等選單只顯示這些
+function getActiveRoster() { return state.roster.filter(s => !s.archived); }
+function toggleArchive(name) {
+  const s = state.roster.find(x => x.name === name);
+  if (!s) return;
+  if (!s.archived && !confirm(`確定要封存「${name}」嗎？\n\n封存後他不會出現在新增紀錄跟排課的選單裡，但所有訓練紀錄都還在，隨時可以在「已封存」還原。`)) return;
+  s.archived = !s.archived;
+  if (s.archived) {
+    if (state.session.student === name) state.session.student = '';
+    if (state.scheduleForm.student === name) state.scheduleForm.student = '';
+  }
+  saveRoster();
+  showToast(s.archived ? `已封存「${name}」` : `已還原「${name}」`);
+  render();
 }
 async function saveRoster() {
   localStorage.setItem('roster', JSON.stringify(state.roster));
@@ -340,18 +362,19 @@ const state = {
   newCoachBlock: { day: '1', start: '', end: '' },
   suggestedSlots: null,
   scheduleEditDraft: {},
+  showArchived: false,
 };
 
 // 每位學生固定一個顏色，方便在月曆上一眼分辨
 const SCHEDULE_COLORS = [
-  { bg: '#E7F7F5', text: '#0E7A72' },
-  { bg: '#F5E6C8', text: '#8A5A22' },
-  { bg: '#EDE3F5', text: '#6B3F94' },
-  { bg: '#FBE3E3', text: '#B23A5C' },
-  { bg: '#E0F0FB', text: '#1D6FA5' },
-  { bg: '#E6EFDD', text: '#4A7A2E' },
-  { bg: '#FBE8D9', text: '#B5651D' },
-  { bg: '#E6E9ED', text: '#43536B' },
+  { bg: '#DCEEF0', text: '#1D6A73' },
+  { bg: '#FCE5D0', text: '#B5601A' },
+  { bg: '#D5E8EA', text: '#256B78' },
+  { bg: '#FBDDD0', text: '#B2482A' },
+  { bg: '#E6EFEF', text: '#328C8C' },
+  { bg: '#F7E3C8', text: '#9A5A12' },
+  { bg: '#E3EAF2', text: '#3D5A80' },
+  { bg: '#F2E4D8', text: '#8A6445' },
 ];
 function getStudentColor(name) {
   if (!name) return { bg: '#F3F0EC', text: '#8A8378' }; // 不可用用中性灰
@@ -562,6 +585,7 @@ async function saveEditStudent(originalName) {
     totalSessions: state.studentEditDraft.totalSessions, baseUsed: state.studentEditDraft.baseUsed,
     colorIndex: state.studentEditDraft.colorIndex, gym: state.studentEditDraft.gym,
     availability: state.studentEditDraft.availability,
+    archived: s.archived || false,
   } : s);
   if (state.session.student === originalName) state.session.student = newName;
   if (state.historySearch === originalName) state.historySearch = newName;
@@ -893,10 +917,11 @@ async function confirmCopySession(student, date) {
   state.copyPanelOpen = false;
   showToast('複製中…');
   render();
-  const items = exercises.map((ex, i) => ({
+  const groupIdx = new Map(getExerciseGroups(exercises).map((g, i) => [g.name, i + 1]));
+  const items = exercises.map((ex) => ({
     studentName: targetStudent, date: targetDate,
     purpose: ex['訓練目的'] || '', sessionNote: '', exercise: ex['動作名稱'] || '',
-    order: i + 1, sets: ex['組數'] || '', reps: ex['次數'] || '', weight: ex['重量'] || '',
+    order: groupIdx.get(ex['動作名稱'] || ''), sets: ex['組數'] || '', reps: ex['次數'] || '', weight: ex['重量'] || '',
     duration: ex['秒數'] || '', notes: '',
   }));
   try {
@@ -923,7 +948,6 @@ async function confirmCopySession(student, date) {
   } catch (e) {
     showToast('連線失敗');
   }
-  render();
   render();
 }
 
@@ -1060,9 +1084,10 @@ function getCurrentSessionExercises() {
 // 把某個動作往上或往下移一位,並把整堂的順序重新編號存回 Google Sheets
 // 拖曳排序:放開時把整堂的最新順序重新編號存回 Google Sheets
 async function persistDragOrder(list) {
-  const ids = Array.from(list.querySelectorAll('.exercise-card')).map(el => el.dataset.id);
-  if (ids.length === 0) return;
-  const updates = ids.map((id, i) => ({ id, order: i + 1 }));
+  const groups = Array.from(list.querySelectorAll('.exercise-card')).map(el => (el.dataset.ids || el.dataset.id || '').split(',').filter(Boolean));
+  if (groups.length === 0) return;
+  const updates = [];
+  groups.forEach((ids, i) => ids.forEach(id => updates.push({ id, order: i + 1 })));
   updates.forEach(u => {
     state.rows = state.rows.map(r => r.ID === u.id ? { ...r, '順序': u.order } : r);
   });
@@ -1196,8 +1221,13 @@ async function submitExercise() {
   }
   state.savingId = 'new';
   render();
-  const existingCount = getCurrentSessionExercises().length;
-  const nextOrder = existingCount + 1;
+  // 同一堂裡已經有同名動作 → 沿用它的順序,歸在同一個動作底下;否則排到最後面
+  const curRows = getCurrentSessionExercises();
+  const newName = state.exerciseForm.name.trim();
+  const sameGroupRow = curRows.find(r => r['動作名稱'] === newName && !isNaN(parseFloat(r['順序'])));
+  const nextOrder = sameGroupRow
+    ? parseFloat(sameGroupRow['順序'])
+    : Math.max(0, ...curRows.map(r => parseFloat(r['順序']) || 0)) + 1;
   const payload = {
     action: 'add',
     studentName: state.session.student,
@@ -1228,7 +1258,7 @@ async function submitExercise() {
         建立時間: new Date().toISOString(),
       });
       state.exerciseForm = { name: state.exerciseForm.name, sets: '', reps: '', weight: '', duration: '', notes: '' };
-      showToast('已記錄');
+      showToast(sameGroupRow ? '已加到「' + newName + '」底下' : '已記錄');
     } else {
       showToast('儲存失敗：' + data.message);
     }
@@ -1289,8 +1319,9 @@ function reuseExercise(r) {
     name: r['動作名稱'] || '', sets: r['組數'] || '', reps: r['次數'] || '',
     weight: r['重量'] || '', duration: r['秒數'] || '', notes: '',
   };
-  render();
-  showToast('已帶入上一筆內容，改個數字存就好');
+  if (state.selectedSessionKey) jumpToSession(state.selectedSessionKey);
+  else render();
+  showToast('已帶入這組的內容，改個數字存就好，會歸在同一個動作底下');
 }
 
 async function saveReviewNote(id, value) {
@@ -1371,12 +1402,23 @@ function exerciseMetaLine(r) {
   return `<div class="exercise-meta">${parts.join(' · ')}</div>`;
 }
 
-function exerciseRowHtml(r, idx, arr) {
-  const isEditing = state.editingId === r.ID;
+function getExerciseGroups(rows) {
+  const map = new Map();
+  const groups = [];
+  for (const r of rows) {
+    const k = r['動作名稱'] || '';
+    if (!map.has(k)) { const g = { name: k, rows: [] }; map.set(k, g); groups.push(g); }
+    map.get(k).rows.push(r);
+  }
+  return groups;
+}
+
+// 同一個動作底下的一行(一組重量/組數/次數)
+function exerciseLineHtml(r) {
   const busy = state.savingId === r.ID;
-  if (isEditing) {
+  if (state.editingId === r.ID) {
     return `
-    <div class="edit-card" data-id="${r.ID}">
+    <div class="edit-card" style="margin:8px 0;">
       <div class="field"><input id="edit-exercise" type="text" value="${esc(state.editDraft.exercise)}" placeholder="動作名稱" /></div>
       <div class="row2 field">
         <input id="edit-sets" type="number" inputmode="numeric" value="${esc(state.editDraft.sets)}" placeholder="組數（選填）" />
@@ -1389,32 +1431,64 @@ function exerciseRowHtml(r, idx, arr) {
       <div class="field"><textarea id="edit-notes" rows="2" placeholder="備注">${esc(state.editDraft.notes)}</textarea></div>
       <div class="btn-row" style="justify-content:flex-end">
         <button onclick="cancelEdit()" class="btn-text">取消</button>
-        <button onclick="saveEdit('${r.ID}')" ${busy?'disabled':''} class="btn-secondary" style="background:#159C93;color:#fff;border-color:#159C93;">
+        <button onclick="saveEdit('${r.ID}')" ${busy?'disabled':''} class="btn-secondary" style="background:#DC6E1F;color:#fff;border-color:#DC6E1F;">
           ${ic(busy?'loader':'check', 14, busy)}儲存
         </button>
       </div>
     </div>`;
   }
+  const meta = exerciseMetaLine(r) || `<div class="exercise-meta">（沒有填數字）</div>`;
   return `
-  <div class="exercise-card" data-id="${r.ID}">
+  <div class="set-line">
+    <div class="set-line-body">
+      ${meta}
+      ${r['備注'] ? `<div class="exercise-note" style="margin-top:2px;">備注：${esc(r['備注'])}</div>` : ''}
+    </div>
+    <div class="exercise-actions">
+      <button onclick='reuseExercise(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="icon-btn" title="用這組當範本再加一組">${ic('copy',16)}</button>
+      <button onclick='startEdit(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="icon-btn">${ic('pencil',16)}</button>
+      <button onclick="deleteExercise('${r.ID}')" ${busy?'disabled':''} class="icon-btn">${ic(busy?'loader':'trash',16,busy)}</button>
+    </div>
+  </div>`;
+}
+
+// 同動作(同名稱)的所有組合併成一張卡,課後檢討整個動作只有一格
+function exerciseGroupHtml(g) {
+  const ids = g.rows.map(r => r.ID);
+  const reviewRow = g.rows.find(r => r['課後檢討']) || g.rows[0];
+  const nameAttr = JSON.stringify(g.name).replace(/'/g, "&#39;");
+  return `
+  <div class="exercise-card" data-id="${ids[0]}" data-ids="${ids.join(',')}">
     <div class="exercise-top">
       <div class="drag-handle">${ic('grip',18)}</div>
       <div style="flex:1;min-width:0;">
-        <div class="exercise-name">${esc(r['動作名稱'])}</div>
-        ${exerciseMetaLine(r)}
-        ${r['備注'] ? `<div class="exercise-note">備注：${esc(r['備注'])}</div>` : ''}
+        <div class="exercise-name">${esc(g.name)}</div>
       </div>
       <div class="exercise-actions">
-        <button onclick='reuseExercise(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="icon-btn" title="重用這筆內容">${ic('copy',16)}</button>
-        <button onclick='startEdit(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="icon-btn">${ic('pencil',16)}</button>
-        <button onclick="deleteExercise('${r.ID}')" ${busy?'disabled':''} class="icon-btn">${ic(busy?'loader':'trash',16,busy)}</button>
+        <button onclick='addLineToGroup(${nameAttr})' class="btn-text" style="padding:4px 6px;color:#DC6E1F;font-size:14px;" title="同動作加一組不同重量">${ic('plus',14)}加一組</button>
       </div>
     </div>
+    <div class="set-lines">${g.rows.map(exerciseLineHtml).join('')}</div>
     <div class="review-box">
       <div class="review-label">課後檢討</div>
-      <textarea rows="2" placeholder="上完課後可以填的檢討，例如姿勢、下次要注意的地方..." onblur="saveReviewNote('${r.ID}', this.value)">${esc(r['課後檢討'])}</textarea>
+      <textarea rows="2" placeholder="上完課後可以填的檢討，例如姿勢、下次要注意的地方..." onblur="saveReviewNote('${reviewRow.ID}', this.value)">${esc(reviewRow['課後檢討'])}</textarea>
     </div>
   </div>`;
+}
+
+function renderExerciseGroups(rows) {
+  return getExerciseGroups(rows).map(exerciseGroupHtml).join('');
+}
+
+// 在同一個動作底下再加一組(不同重量/組數),動作名稱會自動帶入
+function addLineToGroup(name) {
+  if (state.selectedSessionKey) jumpToSession(state.selectedSessionKey);
+  state.exerciseForm = { name, sets: '', reps: '', weight: '', duration: '', notes: '' };
+  render();
+  setTimeout(() => {
+    const el = document.getElementById('ex-sets');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }
+  }, 50);
 }
 
 function renderSetup() {
@@ -1438,9 +1512,9 @@ function renderLog() {
       <h3 class="card-title">課表基本資料</h3>
       <div class="field">
         <div class="field-label">${ic('users',14)} 學生</div>
-        ${state.roster.length === 0
+        ${getActiveRoster().length === 0
           ? `<p style="color:#C0392B;font-size:14px;margin:0;">尚未新增學生，請到「設定」加入學生名單</p>`
-          : `<div class="chip-row">${state.roster.map(s => {
+          : `<div class="chip-row">${getActiveRoster().map(s => {
               const pkg = getSessionPackageInfo(s);
               const warn = pkg && pkg.remaining <= 3;
               return `
@@ -1475,7 +1549,7 @@ function renderLog() {
           </div>
           ${state.exerciseForm.name ? `<button onclick="clearExerciseName()" class="btn-secondary" style="padding:11px;flex-shrink:0;" title="清空動作名稱">${ic('x',16)}</button>` : ''}
         </div>
-        <p style="font-size:12px;color:#9BB5B2;margin:6px 0 0;">存檔後動作名稱會保留，方便連續記同一個動作不同重量；要換動作就點右邊 × 清空</p>
+        <p style="font-size:12px;color:#9AAFB1;margin:6px 0 0;">同一堂輸入相同的動作名稱，不同重量會自動歸在同一個動作底下；要換動作就點右邊 × 清空</p>
       </div>
       <div class="row2 field">
         <input id="ex-sets" type="number" inputmode="numeric" value="${esc(state.exerciseForm.sets)}" placeholder="組數（選填）" />
@@ -1499,7 +1573,7 @@ function renderLog() {
       </h3>
       ${exercises.length === 0
         ? `<p class="empty-state">還沒有動作，新增第一個吧</p>`
-        : `<div class="drag-list">${exercises.map(exerciseRowHtml).join('')}</div>`}
+        : `<div class="drag-list">${renderExerciseGroups(exercises)}</div>`}
     </div>` : ''}
   </div>`;
 }
@@ -1518,18 +1592,18 @@ function renderHistory() {
           ${s.purpose ? `<span class="tag-purpose">${esc(s.purpose)}</span>` : ''}
         </div>
         <div class="session-date">
-          ${fmtDate(s.date)}${vol > 0 ? ` · 訓練容量 <span class="mono" style="color:#159C93;font-weight:600;">${vol.toLocaleString()} kg</span>` : ''}
+          ${fmtDate(s.date)}${vol > 0 ? ` · 訓練容量 <span class="mono" style="color:#DC6E1F;font-weight:600;">${vol.toLocaleString()} kg</span>` : ''}
           <button onclick="toggleDateEdit('${s.date}')" class="icon-btn" style="padding:2px 4px;">${ic('pencil',14)}</button>
         </div>
         ${state.dateEditOpen ? `
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #DCEEEC;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #EADBCB;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <input type="date" value="${esc(state.dateEditValue)}" onchange="state.dateEditValue=this.value;" style="width:auto;" />
-          <button onclick="saveSessionDate('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#159C93;color:#fff;border-color:#159C93;padding:9px 14px;">${ic('check',14)}儲存新日期</button>
+          <button onclick="saveSessionDate('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#DC6E1F;color:#fff;border-color:#DC6E1F;padding:9px 14px;">${ic('check',14)}儲存新日期</button>
           <button onclick="toggleDateEdit('')" class="btn-text">取消</button>
         </div>` : ''}
         ${s.sessionNote ? `<div class="session-note">本堂備註：${esc(s.sessionNote)}</div>` : ''}
       </div>
-      <div class="drag-list">${s.exercises.map(exerciseRowHtml).join('')}</div>
+      <div class="drag-list">${renderExerciseGroups(s.exercises)}</div>
       <button onclick="jumpToSession('${s.key.replace(/'/g,"&#39;")}')" class="btn-primary" style="margin-top:12px;">
         ${ic('plus',18)}在這堂繼續新增動作
       </button>
@@ -1540,15 +1614,15 @@ function renderHistory() {
       <div class="card" style="margin-top:10px;">
         <div class="field-label">複製給哪位學生？</div>
         <div class="chip-row" style="margin:6px 0 12px;">
-          ${state.roster.map(r => `<button onclick="state.copyPanelStudent='${esc(r.name).replace(/'/g,"&#39;")}';render();" class="chip ${state.copyPanelStudent===r.name?'selected':''}">${esc(r.name)}</button>`).join('')}
+          ${getActiveRoster().map(r => `<button onclick="state.copyPanelStudent='${esc(r.name).replace(/'/g,"&#39;")}';render();" class="chip ${state.copyPanelStudent===r.name?'selected':''}">${esc(r.name)}</button>`).join('')}
         </div>
         <div class="field-label">複製到哪一天？</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;">
           <input type="date" value="${esc(state.copyPanelDate)}" onchange="state.copyPanelDate=this.value;" style="width:auto;" />
-          <button onclick="confirmCopySession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#159C93;color:#fff;border-color:#159C93;padding:9px 14px;">確認複製</button>
+          <button onclick="confirmCopySession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#DC6E1F;color:#fff;border-color:#DC6E1F;padding:9px 14px;">確認複製</button>
           <button onclick="toggleCopyPanel('')" class="btn-text">取消</button>
         </div>
-        <p style="font-size:12px;color:#9BB5B2;margin:8px 0 0;">會複製動作、組數、次數、重量、秒數，不會複製課後檢討跟本堂備註</p>
+        <p style="font-size:12px;color:#9AAFB1;margin:8px 0 0;">會複製動作、組數、次數、重量、秒數，不會複製課後檢討跟本堂備註</p>
       </div>` : ''}
       <button onclick="deleteSession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="width:100%;justify-content:center;margin-top:10px;color:#B23A2E;border-color:#F3C9C4;">
         ${ic('trash',16)}刪除整堂紀錄
@@ -1559,10 +1633,10 @@ function renderHistory() {
   return `
   <div class="content">
     <div class="card">
-      <div class="field" style="margin-bottom:${state.roster.length ? '10px' : '0'};">
+      <div class="field" style="margin-bottom:${getActiveRoster().length ? '10px' : '0'};">
         <input id="history-search" type="text" value="${esc(state.historySearch)}" placeholder="搜尋學生姓名..." />
       </div>
-      ${state.roster.length ? `<div class="chip-row">${state.roster.map(s => `<button onclick="tapHistoryStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="chip-sm">${esc(s.name)}</button>`).join('')}</div>` : ''}
+      ${getActiveRoster().length ? `<div class="chip-row">${getActiveRoster().map(s => `<button onclick="tapHistoryStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="chip-sm">${esc(s.name)}</button>`).join('')}</div>` : ''}
     </div>
     <div id="history-results" style="margin-top:16px;">${renderHistoryResults()}</div>
   </div>`;
@@ -1606,10 +1680,10 @@ function renderHistoryResults() {
     summaryHtml = `
     <div class="card" style="margin-bottom:12px;">
       <h3 class="card-title">${esc(q)} 的整體訓練量</h3>
-      <p style="font-size:13px;color:#6E8C89;margin:-4px 0 14px;">訓練容量 = 組數 × 次數 × 重量，只計算有填重量的動作</p>
+      <p style="font-size:13px;color:#5F7C80;margin:-4px 0 14px;">訓練容量 = 組數 × 次數 × 重量，只計算有填重量的動作</p>
       <div>
-        <div class="font-display mono" style="font-size:24px;font-weight:700;color:#233330;">${total.toLocaleString()}</div>
-        <div style="font-size:13px;color:#6E8C89;margin-top:2px;">總訓練容量（kg）</div>
+        <div class="font-display mono" style="font-size:24px;font-weight:700;color:#1F3B3F;">${total.toLocaleString()}</div>
+        <div style="font-size:13px;color:#5F7C80;margin-top:2px;">總訓練容量（kg）</div>
       </div>
       ${months.length === 0 ? `<p class="empty-state">還沒有可計算的訓練容量，記錄動作時記得填重量喔</p>` : `
       <div class="field" style="margin-top:16px;">
@@ -1619,16 +1693,16 @@ function renderHistoryResults() {
         </select>
       </div>
       <div style="margin-top:14px;margin-bottom:${monthSeries.length ? '14px' : '0'};">
-        <div class="font-display mono" style="font-size:22px;font-weight:700;color:#233330;">${monthAvg.toLocaleString()}</div>
-        <div style="font-size:13px;color:#6E8C89;margin-top:2px;">${formatMonthLabel(state.historyMonth)} 平均每堂（kg）</div>
+        <div class="font-display mono" style="font-size:22px;font-weight:700;color:#1F3B3F;">${monthAvg.toLocaleString()}</div>
+        <div style="font-size:13px;color:#5F7C80;margin-top:2px;">${formatMonthLabel(state.historyMonth)} 平均每堂（kg）</div>
       </div>
       ${monthSeries.map(x => `
         <div style="margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;font-size:13px;color:#6E8C89;margin-bottom:3px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:#5F7C80;margin-bottom:3px;">
             <span>${fmtDate(x.date)}</span><span class="mono">${x.volume.toLocaleString()} kg</span>
           </div>
-          <div style="background:#DCEEEC;border-radius:6px;height:9px;overflow:hidden;">
-            <div style="background:#159C93;height:100%;width:${Math.max(4, x.volume / max * 100)}%;border-radius:6px;"></div>
+          <div style="background:#EADBCB;border-radius:6px;height:9px;overflow:hidden;">
+            <div style="background:#DC6E1F;height:100%;width:${Math.max(4, x.volume / max * 100)}%;border-radius:6px;"></div>
           </div>
         </div>
       `).join('')}
@@ -1647,10 +1721,10 @@ function renderHistoryResults() {
             <span class="history-name">${esc(s.student)}</span>
             ${s.purpose ? `<span class="tag-purpose">${esc(s.purpose)}</span>` : ''}
           </div>
-          <div class="history-sub">${fmtDate(s.date)} · ${s.exercises.length} 個動作</div>
+          <div class="history-sub">${fmtDate(s.date)} · ${getExerciseGroups(s.exercises).length} 個動作</div>
         </div>
         <div style="text-align:right;flex-shrink:0;padding-left:10px;">
-          ${vol > 0 ? `<div class="mono" style="font-weight:700;color:#159C93;font-size:15px;">${vol.toLocaleString()}kg</div>` : ''}
+          ${vol > 0 ? `<div class="mono" style="font-weight:700;color:#DC6E1F;font-size:15px;">${vol.toLocaleString()}kg</div>` : ''}
           <div class="history-time mono" style="margin-top:2px;">${fmtTime(s.latest)}</div>
         </div>
         <button onclick="event.stopPropagation(); deleteSession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="icon-btn" style="color:#B23A2E;flex-shrink:0;">${ic('trash',16)}</button>
@@ -1674,15 +1748,15 @@ function scheduleEntryHtml(item) {
       <div class="field"><input type="text" placeholder="備注（選填）" value="${esc(state.scheduleEditDraft.notes)}" oninput="state.scheduleEditDraft.notes=this.value;" /></div>
       <div class="btn-row" style="justify-content:flex-end;">
         <button onclick="cancelEditSchedule()" class="btn-text">取消</button>
-        <button onclick="saveEditSchedule('${item.ID}', '${item['學生姓名'].replace(/'/g,"&#39;")}')" ${busy?'disabled':''} class="btn-secondary" style="background:#159C93;color:#fff;border-color:#159C93;">${ic(busy?'loader':'check',14,busy)}儲存</button>
+        <button onclick="saveEditSchedule('${item.ID}', '${item['學生姓名'].replace(/'/g,"&#39;")}')" ${busy?'disabled':''} class="btn-secondary" style="background:#DC6E1F;color:#fff;border-color:#DC6E1F;">${ic(busy?'loader':'check',14,busy)}儲存</button>
       </div>
     </div>`;
   }
   return `
-  <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #EDF3F1;">
-    <div style="flex:1;min-width:0;font-size:14px;color:#233330;">
+  <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F1E6DA;">
+    <div style="flex:1;min-width:0;font-size:14px;color:#1F3B3F;">
       ${fmtDate(item['日期'])}${item['時間'] ? ' ' + esc(item['時間']) : ''}
-      ${item['備注'] ? `<span style="color:#6E8C89;"> · ${esc(item['備注'])}</span>` : ''}
+      ${item['備注'] ? `<span style="color:#5F7C80;"> · ${esc(item['備注'])}</span>` : ''}
     </div>
     <button onclick='startEditSchedule(${JSON.stringify(item).replace(/'/g,"&#39;")})' class="icon-btn">${ic('pencil',14)}</button>
     <button onclick="deleteScheduleItem('${item.ID}')" ${busy?'disabled':''} class="icon-btn">${ic(busy?'loader':'trash',14,busy)}</button>
@@ -1717,7 +1791,7 @@ function studentScheduleCardHtml(student) {
       ${student.gym ? `<span class="tag-purpose">${esc(student.gym)}</span>` : ''}
     </div>
     ${upcoming.length === 0 && past.length === 0
-      ? `<p style="font-size:13px;color:#9BB5B2;margin:0 0 8px;">還沒有安排</p>`
+      ? `<p style="font-size:13px;color:#9AAFB1;margin:0 0 8px;">還沒有安排</p>`
       : `${upcoming.map(scheduleEntryHtml).join('')}${past.length > 0 ? `<p style="font-size:12px;color:#B5AC9C;margin:8px 0 2px;">已過期</p>${past.map(scheduleEntryHtml).join('')}` : ''}`}
     ${suggestion ? `
     <div style="background:${color.bg};border-radius:8px;padding:10px 12px;margin-top:8px;">
@@ -1753,14 +1827,14 @@ function renderWeekCalendar() {
         const shown = items.slice(0, 3);
         const extra = items.length - shown.length;
         return `
-        <div style="min-height:78px;border-radius:8px;border:1px solid ${isToday?'#159C93':'#E6EEEC'};background:${isToday?'#E7F7F5':'#fff'};padding:3px 2px;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0;">
-          <div style="font-size:10px;text-align:center;color:${isToday?'#159C93':'#9BB5B2'};font-weight:${isToday?'700':'400'};">${weekdayNames[i]} ${parseInt(date.slice(8,10),10)}</div>
+        <div style="min-height:78px;border-radius:8px;border:1px solid ${isToday?'#DC6E1F':'#E6EEEC'};background:${isToday?'#FDF0E3':'#fff'};padding:3px 2px;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0;">
+          <div style="font-size:10px;text-align:center;color:${isToday?'#DC6E1F':'#9AAFB1'};font-weight:${isToday?'700':'400'};">${weekdayNames[i]} ${parseInt(date.slice(8,10),10)}</div>
           ${shown.map(item => {
             const c = getStudentColor(item['學生姓名']);
             const label = item['學生姓名'] || '不可用';
             return `<div style="background:${c.bg};color:${c.text};font-size:9px;line-height:1.35;padding:1px 2px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">${esc(label)}</div>`;
           }).join('')}
-          ${extra > 0 ? `<div style="font-size:9px;color:#9BB5B2;text-align:center;">+${extra}</div>` : ''}
+          ${extra > 0 ? `<div style="font-size:9px;color:#9AAFB1;text-align:center;">+${extra}</div>` : ''}
         </div>`;
       }).join('')}
     </div>
@@ -1769,7 +1843,7 @@ function renderWeekCalendar() {
 
 function getUnscheduledStudents() {
   const today = todayStr();
-  return state.roster.filter(s => !state.schedule.some(item => item['學生姓名'] === s.name && item['日期'] >= today));
+  return getActiveRoster().filter(s => !state.schedule.some(item => item['學生姓名'] === s.name && item['日期'] >= today));
 }
 function scheduleStudentAnchorId(name) {
   return 'student-sched-' + state.roster.findIndex(s => s.name === name);
@@ -1783,15 +1857,15 @@ function jumpToStudentSchedule(name) {
 }
 
 function renderSchedule() {
-  const gyms = Array.from(new Set(state.roster.map(s => s.gym).filter(Boolean)));
+  const gyms = Array.from(new Set(getActiveRoster().map(s => s.gym).filter(Boolean)));
   const filteredRoster = state.scheduleGymFilter
-    ? state.roster.filter(s => s.gym === state.scheduleGymFilter)
-    : state.roster;
+    ? getActiveRoster().filter(s => s.gym === state.scheduleGymFilter)
+    : getActiveRoster();
   const unscheduled = getUnscheduledStudents();
 
   return `
   <div class="content">
-    ${state.roster.length === 0 ? '' : unscheduled.length > 0 ? `
+    ${getActiveRoster().length === 0 ? '' : unscheduled.length > 0 ? `
     <div class="card" style="margin-bottom:16px;border-left:5px solid #B23A2E;">
       <h3 class="card-title" style="color:#B23A2E;">還沒安排下次上課（${unscheduled.length}）</h3>
       <div class="chip-row">
@@ -1801,8 +1875,8 @@ function renderSchedule() {
         }).join('')}
       </div>
     </div>` : `
-    <div class="card" style="margin-bottom:16px;border-left:5px solid #159C93;">
-      <p style="font-size:14px;color:#0E7A72;margin:0;">${ic('check',14)} 所有學生都已經安排好下次上課了</p>
+    <div class="card" style="margin-bottom:16px;border-left:5px solid #1D6A73;">
+      <p style="font-size:14px;color:#1D6A73;margin:0;">${ic('check',14)} 所有學生都已經安排好下次上課了</p>
     </div>`}
 
     ${renderWeekCalendar()}
@@ -1811,9 +1885,9 @@ function renderSchedule() {
       <h3 class="card-title">安排上課</h3>
       <div class="field">
         <div class="field-label">${ic('users',14)} 學生</div>
-        ${state.roster.length === 0
+        ${getActiveRoster().length === 0
           ? `<p style="color:#C0392B;font-size:14px;margin:0;">尚未新增學生，請到「設定」加入學生名單</p>`
-          : `<div class="chip-row">${state.roster.map(s => `
+          : `<div class="chip-row">${getActiveRoster().map(s => `
             <button onclick="selectScheduleStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="chip ${state.scheduleForm.student===s.name?'selected':''}">${esc(s.name)}</button>
           `).join('')}</div>`}
       </div>
@@ -1835,8 +1909,8 @@ function renderSchedule() {
 
     ${gyms.length > 1 ? `
     <div class="chip-row" style="margin-top:16px;">
-      <button onclick="state.scheduleGymFilter='';render();" class="chip-sm" style="${!state.scheduleGymFilter?'background:#159C93;color:#fff;':''}">全部</button>
-      ${gyms.map(g => `<button onclick="state.scheduleGymFilter='${g.replace(/'/g,"&#39;")}';render();" class="chip-sm" style="${state.scheduleGymFilter===g?'background:#159C93;color:#fff;':''}">${esc(g)}</button>`).join('')}
+      <button onclick="state.scheduleGymFilter='';render();" class="chip-sm" style="${!state.scheduleGymFilter?'background:#DC6E1F;color:#fff;':''}">全部</button>
+      ${gyms.map(g => `<button onclick="state.scheduleGymFilter='${g.replace(/'/g,"&#39;")}';render();" class="chip-sm" style="${state.scheduleGymFilter===g?'background:#DC6E1F;color:#fff;':''}">${esc(g)}</button>`).join('')}
     </div>` : ''}
 
     <div class="block" style="margin-top:16px;">
@@ -1862,7 +1936,7 @@ function renderSettings() {
     </div>
     <div class="card">
       <h3 class="card-title">我的每週不可用時段</h3>
-      <p style="font-size:13px;color:#6E8C89;margin:-8px 0 12px;">設定你每週固定不方便的時間，「幫我找下一個時間」會自動避開這些時段</p>
+      <p style="font-size:13px;color:#5F7C80;margin:-8px 0 12px;">設定你每週固定不方便的時間，「幫我找下一個時間」會自動避開這些時段</p>
       <div class="row2 field" style="grid-template-columns:1fr 1fr 1fr;">
         <select onchange="state.newCoachBlock.day=this.value;">
           ${WEEKDAY_NAMES.map((w,i) => `<option value="${i}" ${String(state.newCoachBlock.day)===String(i)?'selected':''}>週${w}</option>`).join('')}
@@ -1872,15 +1946,15 @@ function renderSettings() {
       </div>
       <button onclick="addCoachBlock()" class="btn-secondary" style="width:100%;justify-content:center;margin-bottom:${state.coachBlocks.length?'12px':'0'};">${ic('plus',16)}新增不可用時段</button>
       ${state.coachBlocks.map((b,i) => `
-        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #EDF3F1;">
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F1E6DA;">
           <div style="flex:1;font-size:14px;">週${WEEKDAY_NAMES[b.day]} ${b.start}–${b.end}</div>
           <button onclick="removeCoachBlock(${i})" class="icon-btn">${ic('trash',14)}</button>
         </div>
       `).join('')}
     </div>
     <div class="card">
-      <h3 class="card-title">學生目錄（${state.roster.length}）</h3>
-      <p style="font-size:13px;color:#6E8C89;margin:-8px 0 12px;">學生名單已同步到 Google Sheets，換裝置或換瀏覽器打開一樣看得到</p>
+      <h3 class="card-title">學生目錄（${getActiveRoster().length}）</h3>
+      <p style="font-size:13px;color:#5F7C80;margin:-8px 0 12px;">學生名單已同步到 Google Sheets，換裝置或換瀏覽器打開一樣看得到</p>
       <div class="field"><input id="new-student-name" type="text" value="${esc(state.newStudent.name)}" placeholder="姓名" /></div>
       <div class="field">
         <select id="new-student-gender">
@@ -1908,7 +1982,7 @@ function renderSettings() {
       <div class="field">
         <div class="field-label">可上課時段（選填，用來自動排下次上課時間）</div>
         <div class="chip-row" style="margin-bottom:8px;">
-          ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleNewAvailDay(${i})" class="chip-sm" style="${state.newAvailDraft.days.includes(i)?'background:#159C93;color:#fff;':''}">週${w}</button>`).join('')}
+          ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleNewAvailDay(${i})" class="chip-sm" style="${state.newAvailDraft.days.includes(i)?'background:#DC6E1F;color:#fff;':''}">週${w}</button>`).join('')}
         </div>
         <div class="row2" style="margin-bottom:8px;">
           <input type="time" placeholder="開始時間" value="${esc(state.newAvailDraft.start)}" oninput="state.newAvailDraft.start=this.value;" />
@@ -1917,14 +1991,14 @@ function renderSettings() {
         <button onclick="addNewAvailWindow()" class="btn-secondary" style="width:100%;justify-content:center;margin-bottom:${state.newStudent.availability.length?'8px':'0'};">${ic('plus',16)}新增時段</button>
         ${groupAvailability(state.newStudent.availability).map(g => `
           <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
-            <div style="flex:1;font-size:13px;color:#6E8C89;">週${g.days.map(d=>WEEKDAY_NAMES[d]).join('')} ${g.start}${g.end ? '–'+g.end : ' 之後'}</div>
+            <div style="flex:1;font-size:13px;color:#5F7C80;">週${g.days.map(d=>WEEKDAY_NAMES[d]).join('')} ${g.start}${g.end ? '–'+g.end : ' 之後'}</div>
             <button onclick='removeNewAvailGroup("${g.start}","${g.end}",${JSON.stringify(g.days)})' class="icon-btn">${ic('x',14)}</button>
           </div>
         `).join('')}
       </div>
       <button onclick="addStudent()" class="btn-primary" style="margin-bottom:${state.roster.length?'16px':'0'};">${ic('plus',18)}新增學生</button>
 
-      ${state.roster.map(s => {
+      ${getActiveRoster().map(s => {
         const isEditing = state.editingStudent === s.name;
         const age = calcAge(s.birthday);
         const isExpanded = state.expandedMaxWeights === s.name;
@@ -1959,7 +2033,7 @@ function renderSettings() {
             <div class="field">
               <div class="field-label">可上課時段（選填，用來自動排下次上課時間）</div>
               <div class="chip-row" style="margin-bottom:8px;">
-                ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleEditAvailDay(${i})" class="chip-sm" style="${state.editAvailDraft.days.includes(i)?'background:#159C93;color:#fff;':''}">週${w}</button>`).join('')}
+                ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleEditAvailDay(${i})" class="chip-sm" style="${state.editAvailDraft.days.includes(i)?'background:#DC6E1F;color:#fff;':''}">週${w}</button>`).join('')}
               </div>
               <div class="row2" style="margin-bottom:8px;">
                 <input type="time" placeholder="開始時間" value="${esc(state.editAvailDraft.start)}" oninput="state.editAvailDraft.start=this.value;" />
@@ -1968,14 +2042,14 @@ function renderSettings() {
               <button onclick="addEditAvailWindow()" class="btn-secondary" style="width:100%;justify-content:center;margin-bottom:${state.studentEditDraft.availability.length?'8px':'0'};">${ic('plus',16)}新增時段</button>
               ${groupAvailability(state.studentEditDraft.availability).map(g => `
                 <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
-                  <div style="flex:1;font-size:13px;color:#6E8C89;">週${g.days.map(d=>WEEKDAY_NAMES[d]).join('')} ${g.start}${g.end ? '–'+g.end : ' 之後'}</div>
+                  <div style="flex:1;font-size:13px;color:#5F7C80;">週${g.days.map(d=>WEEKDAY_NAMES[d]).join('')} ${g.start}${g.end ? '–'+g.end : ' 之後'}</div>
                   <button onclick='removeEditAvailGroup("${g.start}","${g.end}",${JSON.stringify(g.days)})' class="icon-btn">${ic('x',14)}</button>
                 </div>
               `).join('')}
             </div>
             <div class="btn-row" style="justify-content:flex-end;">
               <button onclick="cancelEditStudent()" class="btn-text">取消</button>
-              <button onclick="saveEditStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="btn-secondary" style="background:#159C93;color:#fff;border-color:#159C93;">${ic('check',14)}儲存</button>
+              <button onclick="saveEditStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="btn-secondary" style="background:#DC6E1F;color:#fff;border-color:#DC6E1F;">${ic('check',14)}儲存</button>
             </div>
           </div>`;
         }
@@ -1986,10 +2060,11 @@ function renderSettings() {
             <div style="flex:1;min-width:0;">
               <div class="exercise-name">${esc(s.name)}</div>
               <div class="exercise-meta" style="font-family:inherit;">${[s.gender, age !== null ? age + ' 歲' : '', s.gym].filter(Boolean).join(' · ') || '尚未填寫性別/生日/健身房'}</div>
-              ${pkg ? `<div style="font-size:14px;margin-top:6px;${pkg.remaining <= 3 ? 'color:#B23A2E;font-weight:600;' : 'color:#56706D;'}">已上 ${pkg.used} / 總堂數 ${pkg.total} · 剩餘 ${pkg.remaining} 堂${pkg.remaining <= 3 ? '（快用完了，記得提醒續約）' : ''}</div>` : ''}
+              ${pkg ? `<div style="font-size:14px;margin-top:6px;${pkg.remaining <= 3 ? 'color:#B23A2E;font-weight:600;' : 'color:#4A6669;'}">已上 ${pkg.used} / 總堂數 ${pkg.total} · 剩餘 ${pkg.remaining} 堂${pkg.remaining <= 3 ? '（快用完了，記得提醒續約）' : ''}</div>` : ''}
             </div>
             <div class="exercise-actions">
               <button onclick='startEditStudent(${JSON.stringify(s).replace(/'/g,"&#39;")})' class="icon-btn">${ic('pencil',16)}</button>
+              <button onclick="toggleArchive('${esc(s.name).replace(/'/g,"&#39;")}')" class="icon-btn" title="封存">${ic('archive',16)}</button>
               <button onclick="removeStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="icon-btn">${ic('trash',16)}</button>
             </div>
           </div>
@@ -1997,15 +2072,36 @@ function renderSettings() {
             ${ic(isExpanded?'chevronLeft':'trend', 14)}${isExpanded ? '收起' : '查看各動作最大重量'}
           </button>
           ${isExpanded ? (maxWeights.length === 0
-            ? `<p style="font-size:13px;color:#9BB5B2;margin:6px 0 0;">還沒有帶重量的紀錄</p>`
+            ? `<p style="font-size:13px;color:#9AAFB1;margin:6px 0 0;">還沒有帶重量的紀錄</p>`
             : `<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${maxWeights.map(m => `
               <div style="display:flex;justify-content:space-between;font-size:14px;">
-                <span style="color:#233330;">${esc(m.exercise)}</span>
-                <span class="mono" style="color:#159C93;font-weight:600;">${m.maxWeight.toLocaleString()} kg</span>
+                <span style="color:#1F3B3F;">${esc(m.exercise)}</span>
+                <span class="mono" style="color:#DC6E1F;font-weight:600;">${m.maxWeight.toLocaleString()} kg</span>
               </div>
             `).join('')}</div>`) : ''}
         </div>`;
       }).join('')}
+      ${(() => {
+        const arch = state.roster.filter(s => s.archived);
+        if (arch.length === 0) return '';
+        return `
+        <button onclick="state.showArchived=!state.showArchived;render();" class="btn-secondary" style="width:100%;justify-content:space-between;margin-top:6px;">
+          <span style="display:flex;align-items:center;gap:6px;">${ic('archive',16)}已封存（${arch.length}）</span>${ic(state.showArchived?'chevronUp':'chevronDown',16)}
+        </button>
+        ${state.showArchived ? `<p style="font-size:13px;color:#5F7C80;margin:8px 0 0;">封存的學生不會出現在新增紀錄、排課選單，歷史紀錄都還在</p>` + arch.map(s => `
+        <div class="exercise-card" style="margin-top:10px;">
+          <div class="exercise-top">
+            <div style="flex:1;min-width:0;">
+              <div class="exercise-name">${esc(s.name)}</div>
+              <div class="exercise-meta" style="font-family:inherit;">${[s.gender, s.gym].filter(Boolean).join(' · ') || '已封存'}</div>
+            </div>
+            <div class="exercise-actions">
+              <button onclick="toggleArchive('${esc(s.name).replace(/'/g,"&#39;")}')" class="btn-secondary" style="padding:7px 12px;">${ic('undo',14)}還原</button>
+              <button onclick="removeStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="icon-btn">${ic('trash',16)}</button>
+            </div>
+          </div>
+        </div>`).join('') : ''}`;
+      })()}
     </div>
   </div>`;
 }
