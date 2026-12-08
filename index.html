@@ -12,12 +12,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="icon" href="icon-192.png" />
 <style>
+  :root {
+    --primary: #3A7CA5; --accent: #E8802A; --bg: #FBF5EE; --banner-bg: #FFF1E3; --banner-accent: #C4621A;
+    --primary-soft: color-mix(in srgb, var(--primary) 16%, #fff);
+    --primary-dark: color-mix(in srgb, var(--primary) 78%, #000);
+  }
   @import url('https://font.emtech.cc/css/GenSenRoundedTW');
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: #FBF5EE;
+    background: var(--bg);
     color: #1E3A4A;
     font-family: 'GenSenRoundedTW', -apple-system, BlinkMacSystemFont, sans-serif;
     padding-bottom: 92px;
@@ -32,7 +37,7 @@
 
   /* ---- header ---- */
   .header {
-    background: #FBF5EE;
+    background: var(--bg);
     border-bottom: 1px solid #EADBCB;
     padding: 22px 16px 16px;
     position: sticky;
@@ -40,15 +45,17 @@
     z-index: 20;
     text-align: left;
   }
+  .week-banner { background: var(--banner-bg); border: 1px solid color-mix(in srgb, var(--banner-accent) 22%, var(--banner-bg)); border-left: 4px solid var(--banner-accent); border-radius: 12px; padding: 12px 14px; margin: 16px 16px 0; font-size: 15px; color: #1E3A4A; }
+  .week-banner b { color: var(--banner-accent); }
   .header-row { display: flex; align-items: center; gap: 8px; }
-  .header-row .icon { color: #2F6A8E; }
+  .header-row .icon { color: var(--primary-dark); }
   .header h1 { font-size: 25px; font-weight: 800; margin: 0; letter-spacing: -0.02em; text-align: left; }
   .header p { color: #5B7686; font-size: 14px; margin: 4px 0 0; text-align: left; }
 
   /* ---- toast ---- */
   .toast {
     position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-    z-index: 50; background: #3A7CA5; color: #FFF4E8; font-size: 14px;
+    z-index: 50; background: var(--primary); color: #FFF4E8; font-size: 14px;
     padding: 9px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(43,34,48,0.18);
     display: none;
   }
@@ -87,7 +94,7 @@
   }
   textarea { resize: vertical; }
   input:focus, textarea:focus, select:focus {
-    outline: none; border-color: #3A7CA5; box-shadow: 0 0 0 3px rgba(36,118,163,0.2);
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(36,118,163,0.2);
   }
   input::placeholder, textarea::placeholder { color: #9AB1BE; }
 
@@ -98,9 +105,9 @@
     border: 1px solid #E2CFBD; background: #fff; color: #4A6676; padding: 9px 16px;
     border-radius: 999px; font-size: 16px; cursor: pointer; font-family: inherit;
   }
-  .chip.selected { background: #3A7CA5; color: #fff; border-color: #3A7CA5; }
+  .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
   .chip-sm {
-    border: none; background: #E1EDF5; color: #2F6A8E; padding: 6px 13px;
+    border: none; background: var(--primary-soft); color: var(--primary-dark); padding: 6px 13px;
     border-radius: 999px; font-size: 14px; cursor: pointer; font-family: inherit;
   }
 
@@ -110,11 +117,11 @@
     border: 1px solid #E8DCCF; background: #FFFBF7; border-radius: 8px; padding: 8px 10px;
     font-size: 14px; min-height: 40px;
   }
-  .review-box textarea:focus { border-color: #3A7CA5; box-shadow: 0 0 0 3px rgba(36,118,163,0.2); }
+  .review-box textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(36,118,163,0.2); }
   .review-box textarea::placeholder { color: #B0BCB8; }
 
   .btn-primary {
-    width: 100%; background: #E8802A; color: #fff; border: none; border-radius: 10px;
+    width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px;
     padding: 13px; font-size: 16px; font-weight: 600; display: flex; align-items: center;
     justify-content: center; gap: 7px; cursor: pointer; font-family: inherit;
   }
@@ -141,7 +148,7 @@
   .exercise-actions { display: flex; gap: 2px; flex-shrink: 0; }
   .icon-btn { background: none; border: none; color: #9AB1BE; padding: 7px; cursor: pointer; display:flex; }
 
-  .edit-card { border: 2px solid #3A7CA5; background: #E6F1F8; border-radius: 12px; padding: 14px; text-align: left; }
+  .edit-card { border: 2px solid var(--primary); background: #E6F1F8; border-radius: 12px; padding: 14px; text-align: left; }
   .edit-card .field { margin-bottom: 10px; }
 
   .set-lines { margin-top: 6px; }
@@ -152,7 +159,7 @@
   /* ---- history ---- */
   .history-item {
     width: 100%; text-align: left; background: #fff; border: 1px solid #EADBCB;
-    border-left: 4px solid #3A7CA5; border-radius: 12px; padding: 14px 16px 14px 14px;
+    border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px 14px 14px;
     display: flex; align-items: center; justify-content: space-between;
     box-shadow: 0 1px 3px rgba(43,34,48,0.05); cursor: pointer; font-family: inherit;
   }
@@ -161,13 +168,13 @@
   .history-sub { font-size: 14px; color: #5B7686; margin-top: 2px; }
   .history-time { font-family: 'GenSenRoundedTW', monospace; font-size: 16px; color: #5B7686; flex-shrink: 0; padding-left: 10px; }
 
-  .session-header { background: #fff; border: 1px solid #EADBCB; border-left: 4px solid #3A7CA5; border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(43,34,48,0.05); text-align: left; }
+  .session-header { background: #fff; border: 1px solid #EADBCB; border-left: 4px solid var(--primary); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(43,34,48,0.05); text-align: left; }
   .session-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .session-name { font-family: 'GenSenRoundedTW', sans-serif; font-weight: 800; font-size: 21px; color: #1E3A4A; }
   .session-date { font-size: 14px; color: #5B7686; margin-top: 4px; }
   .session-note { font-size: 14px; color: #4A6676; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EADBCB; line-height: 1.6; }
 
-  .tag-purpose { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #E1EDF5; color: #2F6A8E; font-weight: 600; flex-shrink: 0; }
+  .tag-purpose { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; flex-shrink: 0; }
 
   .back-link { display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5B7686; background: none; border: none; padding: 8px 0 12px; cursor: pointer; font-family: inherit; }
 
@@ -179,7 +186,7 @@
     border-radius: 10px; background: none; border: none; color: #9AB1BE; font-size: 11px;
     font-family: inherit; cursor: pointer; flex: 1;
   }
-  .nav-btn.active { color: #3A7CA5; }
+  .nav-btn.active { color: var(--primary); }
 
   .alert-error {
     margin: 0 16px 16px; display: flex; gap: 8px; background: #FDF0EF; border: 1px solid #F3C9C4;
@@ -193,7 +200,7 @@
 
   .chips-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .name-tag {
-    display: flex; align-items: center; gap: 6px; background: #E1EDF5; color: #2F6A8E;
+    display: flex; align-items: center; gap: 6px; background: var(--primary-soft); color: var(--primary-dark);
     font-size: 16px; padding: 7px 14px; border-radius: 999px;
   }
   .name-tag button { background: none; border: none; color: #D98A4E; cursor: pointer; display: flex; padding: 0; }
@@ -325,8 +332,118 @@ function removeCoachBlock(idx) {
   render();
 }
 
+// ---- 自訂顏色 ----
+const THEME_DEFAULTS = { primary: '#3A7CA5', accent: '#E8802A', bg: '#FBF5EE', bannerBg: '#FFF1E3', bannerAccent: '#C4621A' };
+const THEME_VARS = { primary: '--primary', accent: '--accent', bg: '--bg', bannerBg: '--banner-bg', bannerAccent: '--banner-accent' };
+const THEME_PRESETS = [
+  { name: '藍＋橘（預設）', colors: { primary: '#3A7CA5', accent: '#E8802A', bg: '#FBF5EE', bannerBg: '#FFF1E3', bannerAccent: '#C4621A' } },
+  { name: '橘＋藍', colors: { primary: '#DC6E1F', accent: '#3A7CA5', bg: '#FBF5EE', bannerBg: '#E3EFF7', bannerAccent: '#2F6A8E' } },
+  { name: '深青＋珊瑚', colors: { primary: '#1D6A73', accent: '#F28157', bg: '#F6EEE5', bannerBg: '#FBE3D8', bannerAccent: '#B2482A' } },
+];
+function loadTheme() {
+  const t = { ...THEME_DEFAULTS };
+  try {
+    const saved = JSON.parse(localStorage.getItem('app_theme') || '{}');
+    Object.keys(THEME_DEFAULTS).forEach(k => { if (/^#[0-9a-fA-F]{6}$/.test(saved[k] || '')) t[k] = saved[k]; });
+  } catch (e) {}
+  return t;
+}
+function applyTheme() {
+  Object.keys(THEME_VARS).forEach(k => document.documentElement.style.setProperty(THEME_VARS[k], state.theme[k]));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', state.theme.bg);
+}
+function saveTheme() {
+  try { localStorage.setItem('app_theme', JSON.stringify(state.theme)); } catch (e) {}
+  pushSettings({ theme: state.theme });
+}
+
+// 設定(顏色、每週主題)同步到 Google Sheets 的「設定」分頁,停手 0.8 秒後才送出
+const pendingSettings = {};
+let settingsTimer = null;
+function pushSettings(partial) {
+  if (!state.sheetUrl) return;
+  Object.assign(pendingSettings, partial);
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(async () => {
+    const payload = { ...pendingSettings };
+    Object.keys(pendingSettings).forEach(k => delete pendingSettings[k]);
+    try {
+      await fetch(state.sheetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveSettings', settings: payload }),
+      });
+    } catch (e) { showToast('設定沒能存到 Google Sheets，請檢查網路'); }
+  }, 800);
+}
+// 從 Sheets 讀回設定;Sheets 還沒有的項目,就把這台裝置的設定上傳過去
+function applyRemoteSettings(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  const t = remote.theme;
+  if (t && typeof t === 'object' && !('theme' in pendingSettings)) {
+    const merged = { ...THEME_DEFAULTS };
+    Object.keys(THEME_DEFAULTS).forEach(k => { if (/^#[0-9a-fA-F]{6}$/.test(t[k] || '')) merged[k] = t[k]; });
+    state.theme = merged;
+    try { localStorage.setItem('app_theme', JSON.stringify(merged)); } catch (e) {}
+    applyTheme();
+  } else if (!t && JSON.stringify(state.theme) !== JSON.stringify(THEME_DEFAULTS)) {
+    pushSettings({ theme: state.theme });
+  }
+  const w = remote.weekThemes;
+  if (Array.isArray(w) && w.length === 5 && !('weekThemes' in pendingSettings)) {
+    state.weekThemes = w.map(x => String(x || ''));
+    try { localStorage.setItem('week_themes', JSON.stringify(state.weekThemes)); } catch (e) {}
+  } else if (!Array.isArray(w) && JSON.stringify(state.weekThemes) !== JSON.stringify(DEFAULT_WEEK_THEMES)) {
+    pushSettings({ weekThemes: state.weekThemes });
+  }
+}
+function setThemeColor(key, value) { state.theme[key] = value; saveTheme(); applyTheme(); }
+function applyThemePreset(i) { state.theme = { ...THEME_PRESETS[i].colors }; saveTheme(); applyTheme(); render(); }
+function resetTheme() { state.theme = { ...THEME_DEFAULTS }; saveTheme(); applyTheme(); render(); }
+
+// ---- 每週主題提醒 ----
+const DEFAULT_WEEK_THEMES = ['核心', '一般肌力', '一般肌力', '一般肌力', '功能性訓練'];
+function loadWeekThemes() {
+  try {
+    const t = JSON.parse(localStorage.getItem('week_themes') || 'null');
+    if (Array.isArray(t) && t.length === 5) return t.map(x => String(x || ''));
+  } catch (e) {}
+  return DEFAULT_WEEK_THEMES.slice();
+}
+// 五週一輪,連續輪替、不輪空:以 2026/11/30 那週(週一)為第 1 週,
+// 之後每週 +1,第 5 週後回到第 1 週(所以 12/7 那週是第 2 週)
+function getWeekOfMonth(dateStr) {
+  const [y, m, d] = getWeekStart(dateStr).split('-').map(Number);
+  const weeks = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 10, 30)) / (7 * 86400000));
+  return (((weeks % 5) + 5) % 5) + 1;
+}
+function getThisWeekTheme() {
+  const w = getWeekOfMonth(todayStr());
+  const themes = state.weekThemes;
+  return { week: w, theme: (themes[Math.min(w, themes.length) - 1] || '').trim() };
+}
+function weekThemeBannerHtml() {
+  const { theme } = getThisWeekTheme();
+  if (!theme) return '';
+  return `<div class="week-banner">📢 提醒老婆，這禮拜的主題是 <b>${esc(theme)}</b> 呦！老婆最棒了❤️</div>`;
+}
+function setWeekTheme(i, v) {
+  state.weekThemes[i] = v;
+  try { localStorage.setItem('week_themes', JSON.stringify(state.weekThemes)); } catch (e) {}
+  pushSettings({ weekThemes: state.weekThemes });
+}
+function resetWeekThemes() {
+  state.weekThemes = DEFAULT_WEEK_THEMES.slice();
+  try { localStorage.setItem('week_themes', JSON.stringify(state.weekThemes)); } catch (e) {}
+  pushSettings({ weekThemes: state.weekThemes });
+  render();
+}
+
 const state = {
   sheetUrl: localStorage.getItem('apps_script_url') || '',
+  weekThemes: loadWeekThemes(),
+  theme: loadTheme(),
   roster: loadRoster(),
   tab: 'log',
   rows: [],
@@ -366,6 +483,7 @@ const state = {
   addLineGroup: null,
   addLineDraft: {},
 };
+applyTheme();
 
 // 每位學生固定一個顏色，方便在月曆上一眼分辨
 const SCHEDULE_COLORS = [
@@ -470,6 +588,7 @@ async function fetchRows() {
       if (Array.isArray(data.schedule)) {
         state.schedule = data.schedule.map(s => ({ ...s, '日期': normalizeDateStr(s['日期']), '時間': normalizeTimeStr(s['時間']) }));
       }
+      if (data.settings !== undefined) applyRemoteSettings(data.settings);
       if (Array.isArray(data.coachBlocks)) {
         state.coachBlocks = data.coachBlocks.map(b => ({ ...b, start: normalizeTimeStr(b.start), end: normalizeTimeStr(b.end) }));
       }
@@ -1434,7 +1553,7 @@ function exerciseLineHtml(r) {
       <div class="field"><textarea id="edit-notes" rows="2" placeholder="備注">${esc(state.editDraft.notes)}</textarea></div>
       <div class="btn-row" style="justify-content:flex-end">
         <button onclick="cancelEdit()" class="btn-text">取消</button>
-        <button onclick="saveEdit('${r.ID}')" ${busy?'disabled':''} class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;">
+        <button onclick="saveEdit('${r.ID}')" ${busy?'disabled':''} class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);">
           ${ic(busy?'loader':'check', 14, busy)}儲存
         </button>
       </div>
@@ -1468,7 +1587,7 @@ function exerciseGroupHtml(g) {
         <div class="exercise-name">${esc(g.name)}</div>
       </div>
       <div class="exercise-actions">
-        <button onclick='addLineToGroup(${nameAttr})' class="btn-text" style="padding:4px 6px;color:#3A7CA5;font-size:14px;" title="同動作加一組不同重量">${state.addLineGroup === g.name ? ic('x',14) + '取消' : ic('plus',14) + '加一組'}</button>
+        <button onclick='addLineToGroup(${nameAttr})' class="btn-text" style="padding:4px 6px;color:var(--accent);font-size:14px;" title="同動作加一組不同重量">${state.addLineGroup === g.name ? ic('x',14) + '取消' : ic('plus',14) + '加一組'}</button>
       </div>
     </div>
     <div class="set-lines">${g.rows.map(exerciseLineHtml).join('')}${state.addLineGroup === g.name ? inlineAddFormHtml(g.name) : ''}</div>
@@ -1562,7 +1681,7 @@ function inlineAddFormHtml(name) {
     <div class="field"><input id="inline-notes" type="text" value="${esc(d.notes)}" placeholder="備注（選填）" oninput="state.addLineDraft.notes=this.value" /></div>
     <div class="btn-row" style="justify-content:flex-end">
       <button onclick="cancelAddLine()" class="btn-text">取消</button>
-      <button onclick='submitInlineLine(${nm})' ${busy?'disabled':''} class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;">
+      <button onclick='submitInlineLine(${nm})' ${busy?'disabled':''} class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);">
         ${ic(busy?'loader':'check', 14, busy)}儲存這組
       </button>
     </div>
@@ -1670,13 +1789,13 @@ function renderHistory() {
           ${s.purpose ? `<span class="tag-purpose">${esc(s.purpose)}</span>` : ''}
         </div>
         <div class="session-date">
-          ${fmtDate(s.date)}${vol > 0 ? ` · 訓練容量 <span class="mono" style="color:#3A7CA5;font-weight:600;">${vol.toLocaleString()} kg</span>` : ''}
+          ${fmtDate(s.date)}${vol > 0 ? ` · 訓練容量 <span class="mono" style="color:var(--primary);font-weight:600;">${vol.toLocaleString()} kg</span>` : ''}
           <button onclick="toggleDateEdit('${s.date}')" class="icon-btn" style="padding:2px 4px;">${ic('pencil',14)}</button>
         </div>
         ${state.dateEditOpen ? `
         <div style="margin-top:10px;padding-top:10px;border-top:1px solid #EADBCB;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <input type="date" value="${esc(state.dateEditValue)}" onchange="state.dateEditValue=this.value;" style="width:auto;" />
-          <button onclick="saveSessionDate('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;padding:9px 14px;">${ic('check',14)}儲存新日期</button>
+          <button onclick="saveSessionDate('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);padding:9px 14px;">${ic('check',14)}儲存新日期</button>
           <button onclick="toggleDateEdit('')" class="btn-text">取消</button>
         </div>` : ''}
         ${s.sessionNote ? `<div class="session-note">本堂備註：${esc(s.sessionNote)}</div>` : ''}
@@ -1697,7 +1816,7 @@ function renderHistory() {
         <div class="field-label">複製到哪一天？</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;">
           <input type="date" value="${esc(state.copyPanelDate)}" onchange="state.copyPanelDate=this.value;" style="width:auto;" />
-          <button onclick="confirmCopySession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;padding:9px 14px;">確認複製</button>
+          <button onclick="confirmCopySession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);padding:9px 14px;">確認複製</button>
           <button onclick="toggleCopyPanel('')" class="btn-text">取消</button>
         </div>
         <p style="font-size:12px;color:#9AB1BE;margin:8px 0 0;">會複製動作、組數、次數、重量、秒數，不會複製課後檢討跟本堂備註</p>
@@ -1780,7 +1899,7 @@ function renderHistoryResults() {
             <span>${fmtDate(x.date)}</span><span class="mono">${x.volume.toLocaleString()} kg</span>
           </div>
           <div style="background:#EADBCB;border-radius:6px;height:9px;overflow:hidden;">
-            <div style="background:#3A7CA5;height:100%;width:${Math.max(4, x.volume / max * 100)}%;border-radius:6px;"></div>
+            <div style="background:var(--primary);height:100%;width:${Math.max(4, x.volume / max * 100)}%;border-radius:6px;"></div>
           </div>
         </div>
       `).join('')}
@@ -1802,7 +1921,7 @@ function renderHistoryResults() {
           <div class="history-sub">${fmtDate(s.date)} · ${getExerciseGroups(s.exercises).length} 個動作</div>
         </div>
         <div style="text-align:right;flex-shrink:0;padding-left:10px;">
-          ${vol > 0 ? `<div class="mono" style="font-weight:700;color:#3A7CA5;font-size:15px;">${vol.toLocaleString()}kg</div>` : ''}
+          ${vol > 0 ? `<div class="mono" style="font-weight:700;color:var(--primary);font-size:15px;">${vol.toLocaleString()}kg</div>` : ''}
           <div class="history-time mono" style="margin-top:2px;">${fmtTime(s.latest)}</div>
         </div>
         <button onclick="event.stopPropagation(); deleteSession('${s.student.replace(/'/g,"&#39;")}', '${s.date}')" class="icon-btn" style="color:#B23A2E;flex-shrink:0;">${ic('trash',16)}</button>
@@ -1826,7 +1945,7 @@ function scheduleEntryHtml(item) {
       <div class="field"><input type="text" placeholder="備注（選填）" value="${esc(state.scheduleEditDraft.notes)}" oninput="state.scheduleEditDraft.notes=this.value;" /></div>
       <div class="btn-row" style="justify-content:flex-end;">
         <button onclick="cancelEditSchedule()" class="btn-text">取消</button>
-        <button onclick="saveEditSchedule('${item.ID}', '${item['學生姓名'].replace(/'/g,"&#39;")}')" ${busy?'disabled':''} class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;">${ic(busy?'loader':'check',14,busy)}儲存</button>
+        <button onclick="saveEditSchedule('${item.ID}', '${item['學生姓名'].replace(/'/g,"&#39;")}')" ${busy?'disabled':''} class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);">${ic(busy?'loader':'check',14,busy)}儲存</button>
       </div>
     </div>`;
   }
@@ -1905,8 +2024,8 @@ function renderWeekCalendar() {
         const shown = items.slice(0, 3);
         const extra = items.length - shown.length;
         return `
-        <div style="min-height:78px;border-radius:8px;border:1px solid ${isToday?'#3A7CA5':'#E6EEEC'};background:${isToday?'#E6F1F8':'#fff'};padding:3px 2px;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0;">
-          <div style="font-size:10px;text-align:center;color:${isToday?'#3A7CA5':'#9AB1BE'};font-weight:${isToday?'700':'400'};">${weekdayNames[i]} ${parseInt(date.slice(8,10),10)}</div>
+        <div style="min-height:78px;border-radius:8px;border:1px solid ${isToday?'var(--primary)':'#E6EEEC'};background:${isToday?'#E6F1F8':'#fff'};padding:3px 2px;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0;">
+          <div style="font-size:10px;text-align:center;color:${isToday?'var(--primary)':'#9AB1BE'};font-weight:${isToday?'700':'400'};">${weekdayNames[i]} ${parseInt(date.slice(8,10),10)}</div>
           ${shown.map(item => {
             const c = getStudentColor(item['學生姓名']);
             const label = item['學生姓名'] || '不可用';
@@ -1953,8 +2072,8 @@ function renderSchedule() {
         }).join('')}
       </div>
     </div>` : `
-    <div class="card" style="margin-bottom:16px;border-left:5px solid #3A7CA5;">
-      <p style="font-size:14px;color: #2F6A8E;margin:0;">${ic('check',14)} 所有學生都已經安排好下次上課了</p>
+    <div class="card" style="margin-bottom:16px;border-left:5px solid var(--primary);">
+      <p style="font-size:14px;color: var(--primary-dark);margin:0;">${ic('check',14)} 所有學生都已經安排好下次上課了</p>
     </div>`}
 
     ${renderWeekCalendar()}
@@ -1987,8 +2106,8 @@ function renderSchedule() {
 
     ${gyms.length > 1 ? `
     <div class="chip-row" style="margin-top:16px;">
-      <button onclick="state.scheduleGymFilter='';render();" class="chip-sm" style="${!state.scheduleGymFilter?'background:#3A7CA5;color:#fff;':''}">全部</button>
-      ${gyms.map(g => `<button onclick="state.scheduleGymFilter='${g.replace(/'/g,"&#39;")}';render();" class="chip-sm" style="${state.scheduleGymFilter===g?'background:#3A7CA5;color:#fff;':''}">${esc(g)}</button>`).join('')}
+      <button onclick="state.scheduleGymFilter='';render();" class="chip-sm" style="${!state.scheduleGymFilter?'background:var(--primary);color:#fff;':''}">全部</button>
+      ${gyms.map(g => `<button onclick="state.scheduleGymFilter='${g.replace(/'/g,"&#39;")}';render();" class="chip-sm" style="${state.scheduleGymFilter===g?'background:var(--primary);color:#fff;':''}">${esc(g)}</button>`).join('')}
     </div>` : ''}
 
     <div class="block" style="margin-top:16px;">
@@ -2031,6 +2150,35 @@ function renderSettings() {
       `).join('')}
     </div>
     <div class="card">
+      <h3 class="card-title">外觀顏色</h3>
+      <p style="font-size:13px;color:#5B7686;margin:-8px 0 12px;">自己選喜歡的顏色，馬上生效，也會同步到 Google Sheets，換手機或電腦打開都一樣。</p>
+      <div class="chip-row" style="margin-bottom:14px;">
+        ${THEME_PRESETS.map((pr, i) => `<button onclick="applyThemePreset(${i})" class="chip">${pr.name}</button>`).join('')}
+      </div>
+      ${[
+        ['primary', '主色', '選中的標籤、底部分頁、儲存按鈕'],
+        ['accent', '重點色', '「記錄這個動作」大按鈕、「加一組」、色條'],
+        ['bg', '背景色', '整個頁面的底色'],
+        ['bannerBg', '公告底色', '每週主題提醒的背景'],
+        ['bannerAccent', '公告重點色', '提醒的色條和主題文字'],
+      ].map(([k, label, hint]) => `
+      <div class="field" style="display:flex;align-items:center;gap:12px;">
+        <input type="color" value="${state.theme[k]}" oninput="setThemeColor('${k}', this.value)" style="width:48px;height:40px;padding:3px;flex:none;cursor:pointer;" />
+        <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">${label}</div><div style="font-size:12px;color:#5B7686;">${hint}</div></div>
+      </div>`).join('')}
+      <button onclick="resetTheme()" class="btn-text" style="padding:4px 0;">還原預設顏色</button>
+    </div>
+    <div class="card">
+      <h3 class="card-title">每週主題提醒</h3>
+      <p style="font-size:13px;color:#5B7686;margin:-8px 0 12px;">五週一輪，連續輪替不輪空（第 5 週後接回第 1 週），週一開始換週。留空就不顯示提醒。（目前是第 ${getThisWeekTheme().week} 週）</p>
+      ${state.weekThemes.map((t, i) => `
+      <div class="field" style="display:flex;align-items:center;gap:10px;">
+        <span style="width:54px;flex-shrink:0;font-size:14px;color:#5B7686;">第 ${i + 1} 週</span>
+        <input type="text" value="${esc(t)}" placeholder="例如：核心" oninput="setWeekTheme(${i}, this.value)" />
+      </div>`).join('')}
+      <button onclick="resetWeekThemes()" class="btn-text" style="padding:4px 0;">還原預設</button>
+    </div>
+    <div class="card">
       <h3 class="card-title">學生目錄（${getActiveRoster().length}）</h3>
       <p style="font-size:13px;color:#5B7686;margin:-8px 0 12px;">學生名單已同步到 Google Sheets，換裝置或換瀏覽器打開一樣看得到</p>
       <div class="field"><input id="new-student-name" type="text" value="${esc(state.newStudent.name)}" placeholder="姓名" /></div>
@@ -2060,7 +2208,7 @@ function renderSettings() {
       <div class="field">
         <div class="field-label">可上課時段（選填，用來自動排下次上課時間）</div>
         <div class="chip-row" style="margin-bottom:8px;">
-          ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleNewAvailDay(${i})" class="chip-sm" style="${state.newAvailDraft.days.includes(i)?'background:#3A7CA5;color:#fff;':''}">週${w}</button>`).join('')}
+          ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleNewAvailDay(${i})" class="chip-sm" style="${state.newAvailDraft.days.includes(i)?'background:var(--primary);color:#fff;':''}">週${w}</button>`).join('')}
         </div>
         <div class="row2" style="margin-bottom:8px;">
           <input type="time" placeholder="開始時間" value="${esc(state.newAvailDraft.start)}" oninput="state.newAvailDraft.start=this.value;" />
@@ -2111,7 +2259,7 @@ function renderSettings() {
             <div class="field">
               <div class="field-label">可上課時段（選填，用來自動排下次上課時間）</div>
               <div class="chip-row" style="margin-bottom:8px;">
-                ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleEditAvailDay(${i})" class="chip-sm" style="${state.editAvailDraft.days.includes(i)?'background:#3A7CA5;color:#fff;':''}">週${w}</button>`).join('')}
+                ${WEEKDAY_NAMES.map((w,i) => `<button onclick="toggleEditAvailDay(${i})" class="chip-sm" style="${state.editAvailDraft.days.includes(i)?'background:var(--primary);color:#fff;':''}">週${w}</button>`).join('')}
               </div>
               <div class="row2" style="margin-bottom:8px;">
                 <input type="time" placeholder="開始時間" value="${esc(state.editAvailDraft.start)}" oninput="state.editAvailDraft.start=this.value;" />
@@ -2127,7 +2275,7 @@ function renderSettings() {
             </div>
             <div class="btn-row" style="justify-content:flex-end;">
               <button onclick="cancelEditStudent()" class="btn-text">取消</button>
-              <button onclick="saveEditStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="btn-secondary" style="background:#3A7CA5;color:#fff;border-color:#3A7CA5;">${ic('check',14)}儲存</button>
+              <button onclick="saveEditStudent('${esc(s.name).replace(/'/g,"&#39;")}')" class="btn-secondary" style="background:var(--primary);color:#fff;border-color:var(--primary);">${ic('check',14)}儲存</button>
             </div>
           </div>`;
         }
@@ -2154,7 +2302,7 @@ function renderSettings() {
             : `<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${maxWeights.map(m => `
               <div style="display:flex;justify-content:space-between;font-size:14px;">
                 <span style="color:#1E3A4A;">${esc(m.exercise)}</span>
-                <span class="mono" style="color:#3A7CA5;font-weight:600;">${m.maxWeight.toLocaleString()} kg</span>
+                <span class="mono" style="color:var(--primary);font-weight:600;">${m.maxWeight.toLocaleString()} kg</span>
               </div>
             `).join('')}</div>`) : ''}
         </div>`;
@@ -2194,6 +2342,7 @@ function render() {
     if (state.fetchError) {
       html += `<div class="alert-error">${ic('alert',18)}<span>${esc(state.fetchError)}</span></div>`;
     }
+    if (state.tab !== 'settings') html += weekThemeBannerHtml();
     if (state.tab === 'log') html += renderLog();
     else if (state.tab === 'history') html += renderHistory();
     else if (state.tab === 'schedule') html += renderSchedule();
